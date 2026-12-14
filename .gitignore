@@ -1,0 +1,5 @@
+/target
+# personal photos used for local testing
+/psamples/
+*-converted/
+/dist/

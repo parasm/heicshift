@@ -1,0 +1,36 @@
+[package]
+name = "heicshift"
+version = "0.1.0"
+edition = "2024"
+description = "Batch-convert iPhone HEIC photos to JPEG/PNG/WebP, keeping metadata, with optional sorting by date, location or camera"
+license = "MIT OR Apache-2.0"
+
+default-run = "heicshift"
+
+[dependencies]
+anyhow = "1"
+chrono = "0.4"
+clap = { version = "4", features = ["derive"] }
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts", "x11", "wayland"] }
+image = { version = "0.25", default-features = false, features = ["png", "webp"] }
+jpeg-encoder = { version = "0.7", features = ["simd"] }
+kamadak-exif = "0.6"
+rayon = "1"
+reverse_geocoder = "4"
+rfd = "0.18"
+zune-heic = "0.5"
+
+# HEVC decoding is unusably slow without optimisation, so optimise dependencies in dev builds too.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+
+[build-dependencies]
+winresource = "0.1.34"
